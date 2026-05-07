@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartCalc</title>
+  <style>
+    body {
+      background-color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .container {
+      background-color: white;
+      padding: 20px;
+      border: 2px solid #999;
+      border-radius: 8px;
+      width: 280px;
+    }
+
+    #display {
+      width: 100%;
+      height: 50px;
+      font-size: 24px;
+      text-align: right;
+      padding: 5px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 18px;
+      cursor: pointer;
+      background-color: #e0e0e0;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background-color: #d0d0d0;
+    }
+
+    .btn-equal {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .btn-clear {
+      background-color: #f44336;
+      color: white;
+    }
+
+    #error {
+      color: red;
+      font-size: 13px;
+      margin-top: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>SmartCalc</h1>
+  <input type="text" id="display" readonly placeholder="0">
+  <div class="buttons">
+    <button onclick="appendChar('7')">7</button>
+    <button onclick="appendChar('8')">8</button>
+    <button onclick="appendChar('9')">9</button>
+    <button onclick="appendChar('/')">÷</button>
+
+    <button onclick="appendChar('4')">4</button>
+    <button onclick="appendChar('5')">5</button>
+    <button onclick="appendChar('6')">6</button>
+    <button onclick="appendChar('*')">×</button>
+
+    <button onclick="appendChar('1')">1</button>
+    <button onclick="appendChar('2')">2</button>
+    <button onclick="appendChar('3')">3</button>
+    <button onclick="appendChar('-')">−</button>
+
+    <button onclick="appendChar('0')">0</button>
+    <button onclick="appendChar('.')">.</button>
+    <button onclick="appendChar('+')">+</button>
+    <button class="btn-equal" onclick="calculate()">=</button>
+
+    <button class="btn-clear" onclick="clearDisplay()" style="grid-column: span 4;">C</button>
+  </div>
+  <div id="error"></div>
+</div>
+
+<script>
+  var display = document.getElementById('display');
+  var errorBox = document.getElementById('error');
+
+  function appendChar(ch) {
+    errorBox.textContent = '';
+    display.value += ch;
+  }
+
+  function clearDisplay() {
+    display.value = '';
+    errorBox.textContent = '';
+  }
+
+  function calculate() {
+    var expr = display.value;
+    if (expr === '') {
+      errorBox.textContent = 'Please enter something!';
+      return;
+    }
+    try {
+      var result = eval(expr);
+      if (!isFinite(result)) {
+        errorBox.textContent = 'Cannot divide by zero!';
+        display.value = '';
+      } else {
+        display.value = result;
+      }
+    } catch (e) {
+      errorBox.textContent = 'Invalid expression!';
+      display.value = '';
+    }
+  }
+</script>
+
+</body>
+</html>
